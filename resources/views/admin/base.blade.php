@@ -110,6 +110,12 @@
                         Catégories
                     </a>
                 </li>
+                <li>
+                    <a href="{{ Route::has('admin.contenances.index') ? route('admin.contenances.index') : '#' }}"
+                       class="{{ request()->routeIs('admin.contenances.*') ? 'menu-active' : '' }}">
+                        Contenances
+                    </a>
+                </li>
                 <li><a href="#" class="{{ request()->routeIs('admin.stocks.*') ? 'menu-active' : '' }}">Stocks</a></li>
 
                 <li class="menu-title mt-2">Ventes</li>
