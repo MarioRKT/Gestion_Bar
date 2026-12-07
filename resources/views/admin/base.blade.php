@@ -60,19 +60,19 @@
 
             {{-- Messages flash --}}
             @if (session('success'))
-                <div role="alert" class="alert alert-success mb-4">
+                <div role="alert" class="alert alert-success alert-soft mb-4">
                     <span>{{ session('success') }}</span>
                 </div>
             @endif
 
             @if (session('error'))
-                <div role="alert" class="alert alert-error mb-4">
+                <div role="alert" class="alert alert-error alert-soft mb-4">
                     <span>{{ session('error') }}</span>
                 </div>
             @endif
 
             @if ($errors->any())
-                <div role="alert" class="alert alert-warning mb-4">
+                <div role="alert" class="alert alert-warning alert-soft mb-4">
                     <ul class="list-disc list-inside">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -101,9 +101,15 @@
             <ul class="menu w-full p-4 gap-1">
                 <li class="menu-title">Général</li>
                 <li><a href="#" class="{{ request()->routeIs('admin.dashboard') ? 'menu-active' : '' }}">Tableau de bord</a></li>
-
+                
+                {{-- Gestion des produits --}}
                 <li class="menu-title mt-2">Gestion des produits</li>
-                <li><a href="#" class="{{ request()->routeIs('admin.produits.*') ? 'menu-active' : '' }}">Produits</a></li>
+                <li>
+                    <a href="{{ Route::has('admin.produits.index') ? route('admin.produits.index') : '#' }}"
+                       class="{{ request()->routeIs('admin.produits.*') ? 'menu-active' : '' }}">
+                        Produit
+                    </a>
+                </li>
                 <li>
                     <a href="{{ Route::has('admin.categories.index') ? route('admin.categories.index') : '#' }}"
                        class="{{ request()->routeIs('admin.categories.*') ? 'menu-active' : '' }}">

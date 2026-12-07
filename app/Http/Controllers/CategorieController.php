@@ -102,6 +102,14 @@ class CategorieController extends Controller
     public function destroy(string $id)
     {
         $categorie = Categorie::findOrFail($id);
+
+        // On refuse la suppression si des produits utilisent encore cette catégorie
+        if ($categorie->produits()->exists()) {
+            return redirect()
+                ->route('admin.categories.index')
+                ->with('error', 'Impossible de supprimer cette catégorie : des produits y sont encore rattachés.');
+        }
+
         $categorie->delete();
 
         return redirect()

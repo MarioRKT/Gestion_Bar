@@ -102,6 +102,14 @@ class ContenanceController extends Controller
     public function destroy(string $id)
     {
         $contenance = Contenance::findOrFail($id);
+
+        // On refuse la suppression si des produits utilisent encore cette contenance
+        if ($contenance->produits()->exists()) {
+            return redirect()
+                ->route('admin.contenances.index')
+                ->with('error', 'Impossible de supprimer cette contenance : des produits y sont encore rattachés.');
+        }
+
         $contenance->delete();
 
         return redirect()

@@ -1,8 +1,9 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\ContenanceController;
+use App\Http\Controllers\ProduitController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
@@ -77,3 +78,38 @@ Route::put('/admin/contenances/{id}', [ContenanceController::class, 'update'])
 // Suppression d'une contenance
 Route::delete('/admin/contenances/{id}', [ContenanceController::class, 'destroy'])
     ->name('admin.contenances.destroy');
+
+
+    /*
+|--------------------------------------------------------------------------
+| Produits : CRUD complet, une route par action
+|--------------------------------------------------------------------------
+*/
+
+// Liste des produits
+Route::get('/admin/produits', [ProduitController::class, 'index'])
+    ->name('admin.produits.index');
+
+// Formulaire de création (avant la route {id})
+Route::get('/admin/produits/create', [ProduitController::class, 'create'])
+    ->name('admin.produits.create');
+
+// Enregistrement d'un nouveau produit
+Route::post('/admin/produits', [ProduitController::class, 'store'])
+    ->name('admin.produits.store');
+
+// Détail d'un produit
+Route::get('/admin/produits/{id}', [ProduitController::class, 'show'])
+    ->name('admin.produits.show');
+
+// Formulaire de modification
+Route::get('/admin/produits/{id}/edit', [ProduitController::class, 'edit'])
+    ->name('admin.produits.edit');
+
+// Mise à jour d'un produit
+Route::put('/admin/produits/{id}', [ProduitController::class, 'update'])
+    ->name('admin.produits.update');
+
+// Suppression d'un produit
+Route::delete('/admin/produits/{id}', [ProduitController::class, 'destroy'])
+    ->name('admin.produits.destroy');
