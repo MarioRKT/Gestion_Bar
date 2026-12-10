@@ -122,6 +122,9 @@
                         Contenances
                     </a>
                 </li>
+
+                {{-- Gestion des stocks --}}
+                <li class="menu-title mt-2">Gestion des stocks</li>
                 <li>
                     <a href="{{ Route::has('admin.stocks.entrees.index') ? route('admin.stocks.entrees.index') : '#' }}"
                        class="{{ request()->routeIs('admin.stocks.entrees.*') ? 'menu-active' : '' }}">
@@ -129,8 +132,14 @@
                     </a>
                 </li>
 
-                <li class="menu-title mt-2">Ventes</li>
-                <li><a href="#" class="{{ request()->routeIs('admin.commandes.*') ? 'menu-active' : '' }}">Commandes</a></li>
+                {{-- Gestion des ventes --}}
+                <li class="menu-title mt-2">Gestion des ventes</li>
+                <li>
+                    <a href="{{ Route::has('admin.ventes.index') ? route('admin.ventes.index') : '#' }}"
+                       class="{{ request()->routeIs('admin.ventes.index') ? 'menu-active' : '' }}">
+                        Ventes
+                    </a>
+                </li>
                 <li><a href="#" class="{{ request()->routeIs('admin.tables.*') ? 'menu-active' : '' }}">Tables</a></li>
 
                 <li class="menu-title mt-2">Administration</li>

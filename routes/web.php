@@ -4,6 +4,7 @@ use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\ContenanceController;
 use App\Http\Controllers\EntreeStockController;
 use App\Http\Controllers\ProduitController;
+use App\Http\Controllers\VenteController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -128,3 +129,22 @@ Route::get('/admin/stocks/entrees/create', [EntreeStockController::class, 'creat
 
 Route::post('/admin/stocks/entrees', [EntreeStockController::class, 'store'])
     ->name('admin.stocks.entrees.store');
+
+
+/*
+|--------------------------------------------------------------------------
+| Gestion des ventes
+|--------------------------------------------------------------------------
+*/
+Route::get('/admin/ventes', [VenteController::class, 'index'])
+    ->name('admin.ventes.index');
+
+Route::get('/admin/ventes/create', [VenteController::class, 'create'])
+    ->name('admin.ventes.create');
+
+Route::post('/admin/ventes', [VenteController::class, 'store'])
+    ->name('admin.ventes.store');
+
+// Détail d'une vente (la facture sera développée plus tard)
+Route::get('/admin/ventes/{vente}', [VenteController::class, 'show'])
+    ->name('admin.ventes.show');

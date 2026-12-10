@@ -59,4 +59,9 @@ class Produit extends Model
     {
         return $this->hasMany(MouvementStock::class);
     }
+
+    public function lignesVente(): HasMany
+    {
+        return $this->hasMany(LigneVente::class);
+    }
 }
