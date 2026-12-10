@@ -2,8 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Categorie;
+use App\Models\Contenance;
+use App\Models\MouvementStock;
+use App\Models\Stock;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Produit extends Model
 {
@@ -36,5 +42,21 @@ class Produit extends Model
     public function contenance(): BelongsTo
     {
         return $this->belongsTo(Contenance::class);
+    }
+
+    /**
+     * Un produit possède une seule ligne de stock.
+     */
+    public function stock(): HasOne
+    {
+        return $this->hasOne(Stock::class);
+    }
+
+    /**
+     * Un produit possède plusieurs mouvements de stock.
+     */
+    public function mouvementsStock(): HasMany
+    {
+        return $this->hasMany(MouvementStock::class);
     }
 }

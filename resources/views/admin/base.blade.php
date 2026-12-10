@@ -101,13 +101,13 @@
             <ul class="menu w-full p-4 gap-1">
                 <li class="menu-title">Général</li>
                 <li><a href="#" class="{{ request()->routeIs('admin.dashboard') ? 'menu-active' : '' }}">Tableau de bord</a></li>
-                
+
                 {{-- Gestion des produits --}}
                 <li class="menu-title mt-2">Gestion des produits</li>
                 <li>
                     <a href="{{ Route::has('admin.produits.index') ? route('admin.produits.index') : '#' }}"
                        class="{{ request()->routeIs('admin.produits.*') ? 'menu-active' : '' }}">
-                        Produit
+                        Produits
                     </a>
                 </li>
                 <li>
@@ -122,7 +122,12 @@
                         Contenances
                     </a>
                 </li>
-                <li><a href="#" class="{{ request()->routeIs('admin.stocks.*') ? 'menu-active' : '' }}">Stocks</a></li>
+                <li>
+                    <a href="{{ Route::has('admin.stocks.entrees.index') ? route('admin.stocks.entrees.index') : '#' }}"
+                       class="{{ request()->routeIs('admin.stocks.entrees.*') ? 'menu-active' : '' }}">
+                        Entrées de stock
+                    </a>
+                </li>
 
                 <li class="menu-title mt-2">Ventes</li>
                 <li><a href="#" class="{{ request()->routeIs('admin.commandes.*') ? 'menu-active' : '' }}">Commandes</a></li>

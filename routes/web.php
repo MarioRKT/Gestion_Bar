@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\ContenanceController;
+use App\Http\Controllers\EntreeStockController;
 use App\Http\Controllers\ProduitController;
 use Illuminate\Support\Facades\Route;
 
@@ -80,7 +81,7 @@ Route::delete('/admin/contenances/{id}', [ContenanceController::class, 'destroy'
     ->name('admin.contenances.destroy');
 
 
-    /*
+/*
 |--------------------------------------------------------------------------
 | Produits : CRUD complet, une route par action
 |--------------------------------------------------------------------------
@@ -113,3 +114,17 @@ Route::put('/admin/produits/{id}', [ProduitController::class, 'update'])
 // Suppression d'un produit
 Route::delete('/admin/produits/{id}', [ProduitController::class, 'destroy'])
     ->name('admin.produits.destroy');
+
+/*
+|--------------------------------------------------------------------------
+| Gestion des entrées de stock
+|--------------------------------------------------------------------------
+*/
+Route::get('/admin/stocks/entrees', [EntreeStockController::class, 'index'])
+    ->name('admin.stocks.entrees.index');
+
+Route::get('/admin/stocks/entrees/create', [EntreeStockController::class, 'create'])
+    ->name('admin.stocks.entrees.create');
+
+Route::post('/admin/stocks/entrees', [EntreeStockController::class, 'store'])
+    ->name('admin.stocks.entrees.store');
