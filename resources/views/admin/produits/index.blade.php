@@ -38,7 +38,7 @@
                 </thead>
                 <tbody>
                     @forelse ($produits as $produit)
-                        <tr class="hover:bg-base-200">
+                        <tr class="">
                             <td class="font-medium">{{ $produit->nom }}</td>
 
                             {{-- Grâce à la relation belongsTo, on accède directement à la catégorie --}}

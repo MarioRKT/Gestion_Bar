@@ -36,7 +36,7 @@
                 </thead>
                 <tbody>
                     @forelse ($categories as $categorie)
-                        <tr class="hover:bg-base-200">
+                        <tr class="">
                             <td class="font-medium">{{ $categorie->nom }}</td>
                             <td>{{ $categorie->created_at->format('d/m/Y H:i') }}</td>
                             <td>

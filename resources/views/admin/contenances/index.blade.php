@@ -36,7 +36,7 @@
                 </thead>
                 <tbody>
                     @forelse ($contenances as $contenance)
-                        <tr class="hover:bg-base-200">
+                        <tr class="">
                             <td class="font-medium">{{ $contenance->contenance }}</td>
                             <td>{{ $contenance->created_at->format('d/m/Y H:i') }}</td>
                             <td>
