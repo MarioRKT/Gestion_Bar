@@ -4,6 +4,7 @@ use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\ContenanceController;
 use App\Http\Controllers\EntreeStockController;
 use App\Http\Controllers\ProduitController;
+use App\Http\Controllers\StockController;
 use App\Http\Controllers\VenteController;
 use Illuminate\Support\Facades\Route;
 
@@ -129,7 +130,10 @@ Route::get('/admin/stocks/entrees/create', [EntreeStockController::class, 'creat
 
 Route::post('/admin/stocks/entrees', [EntreeStockController::class, 'store'])
     ->name('admin.stocks.entrees.store');
-
+    
+// Affichage de stock disponible
+Route::get('/admin/stocks', [StockController::class, 'index'])
+    ->name('admin.stocks.index');
 
 /*
 |--------------------------------------------------------------------------

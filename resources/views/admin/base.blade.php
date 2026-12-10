@@ -126,6 +126,12 @@
                 {{-- Gestion des stocks --}}
                 <li class="menu-title mt-2">Gestion des stocks</li>
                 <li>
+                    <a href="{{ Route::has('admin.stocks.index') ? route('admin.stocks.index') : '#' }}"
+                       class="{{ request()->routeIs('admin.stocks.index') ? 'menu-active' : '' }}">
+                        Stocks disponibles
+                    </a>
+                </li>
+                <li>
                     <a href="{{ Route::has('admin.stocks.entrees.index') ? route('admin.stocks.entrees.index') : '#' }}"
                        class="{{ request()->routeIs('admin.stocks.entrees.*') ? 'menu-active' : '' }}">
                         Entrées de stock
