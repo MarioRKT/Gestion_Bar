@@ -20,13 +20,6 @@
         </a>
     </div>
 
-    {{-- Message de succès --}}
-    @if (session('success'))
-        <div class="alert alert-success">
-            <span>{{ session('success') }}</span>
-        </div>
-    @endif
-
     {{-- Tableau --}}
     <div class="card bg-base-100 shadow">
         <div class="card-body p-0">
