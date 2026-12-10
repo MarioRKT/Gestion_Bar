@@ -62,11 +62,11 @@
 
                                     <td>
                                         @if ($quantite > 0)
-                                            <span class="badge badge-success">
+                                            <span class="badge badge-success badge-outline">
                                                 Disponible
                                             </span>
                                         @else
-                                            <span class="badge badge-error">
+                                            <span class="badge badge-error badge-outline">
                                                 Rupture de stock
                                             </span>
                                         @endif

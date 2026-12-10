@@ -69,7 +69,7 @@
 
                                 <td>
                                     @if ($vente->mode_paiement === 'espece')
-                                        <span class="badge badge-success">
+                                        <span class="badge badge-soft badge-info">
                                             Espèces
                                         </span>
                                     @else
