@@ -20,7 +20,6 @@
 
         {{-- Barre du haut --}}
         <header class="navbar bg-base-100 shadow-sm sticky top-0 z-30">
-            @include('partials.logout')
             <div class="flex-none lg:hidden">
                 <label for="admin-drawer" class="btn btn-square btn-ghost" aria-label="Ouvrir le menu">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="h-6 w-6 stroke-current">
